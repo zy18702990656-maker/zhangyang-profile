@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>张洋 · AI 产品架构师</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<!-- ====== 自定义拖尾箭头光标 ====== -->
+<div class="cursor-arrow" id="cursorArrow" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
+    <path d="M4 2 L4 20 L9 15 L12.5 22.5 L15.5 21 L12 13.5 L19 13.5 Z"/>
+  </svg>
+</div>
+<div class="cursor-label" id="cursorLabel"></div>
+
+<!-- ====== 背景层：极光 + 粒子 + 网格 ====== -->
+<div class="bg-layer">
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="particles"></canvas>
+  <div class="noise"></div>
+</div>
+
+<!-- ====== 进度条 ====== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ====== 导航 ====== -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="logo" data-magnet>
+    <span class="logo-mark">ZY</span>
+    <span class="logo-text">ZHANG&nbsp;YANG</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="nav-link" data-magnet>首页</a></li>
+    <li><a href="#about" class="nav-link" data-magnet>关于我</a></li>
+    <li><a href="#skills" class="nav-link" data-magnet>专长</a></li>
+    <li><a href="#works" class="nav-link" data-magnet>作品</a></li>
+    <li><a href="#contact" class="nav-link nav-cta" data-magnet>联系</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ====== HERO ====== -->
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag reveal" data-reveal>
+      <span class="pulse-dot"></span> 腾讯AI产品专家
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line" data-glitch="FROM LLM">
+        <span class="word grad-cyan">FROM</span>
+        <span class="word grad-white">LLM</span>
+      </span>
+      <span class="line" data-glitch="TO AI AGENT">
+        <span class="word grad-white">TO</span>
+        <span class="word grad-magenta">AI&nbsp;AGENT</span>
+      </span>
+    </h1>
+
+    <p class="hero-sub reveal" data-reveal>
+      我是 <b>张洋</b>，一名 AI 产品架构师 —— 把大模型、Agent、语音与多模态生成，
+      从技术原理推到真实的产业落地。
+    </p>
+
+    <div class="hero-actions reveal" data-reveal>
+      <a href="#works" class="btn btn-primary" data-magnet data-cursor="GO">
+        查看作品
+        <svg viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost" data-magnet>取得联系</a>
+    </div>
+
+    <div class="hero-stats reveal" data-reveal>
+      <div class="stat"><span class="stat-num" data-count="8">0</span><span class="stat-plus">+</span><small>年 AI 产品经验</small></div>
+      <div class="stat"><span class="stat-num" data-count="27">0</span><small>项落地项目</small></div>
+      <div class="stat"><span class="stat-num" data-count="4">0</span><small>大核心领域</small></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" data-reveal>
+    <span>SCROLL</span>
+    <div class="scroll-line"><i></i></div>
+  </div>
+
+  <div class="hero-orbit" aria-hidden="true">
+    <div class="orbit-ring r1"><span class="orbit-chip">LLM</span></div>
+    <div class="orbit-ring r2"><span class="orbit-chip">Agent</span></div>
+    <div class="orbit-ring r3"><span class="orbit-chip">ASR</span></div>
+    <div class="orbit-core"></div>
+  </div>
+</header>
+
+<!-- ====== ABOUT ====== -->
+<section class="section about" id="about">
+  <div class="section-head" data-reveal>
+    <span class="section-index">01</span>
+    <h2 class="section-title" data-splittext>关于我</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card glass tilt" data-tilt data-reveal>
+      <div class="about-avatar">
+        <div class="avatar-glow"></div>
+        <div class="avatar-img" id="avatarImg" style="background-image:url('./assets/avatar.png')"></div>
+      </div>
+      <h3>张洋 / Zhang Yang</h3>
+      <p class="about-role">AI 产品架构师 · 多模态 AI 产品专家</p>
+      <div class="about-badges">
+        <span class="badge">腾讯云</span>
+        <span class="badge">大模型架构</span>
+        <span class="badge">Agent</span>
+      </div>
+    </div>
+
+    <div class="about-text glass" data-reveal>
+      <p>
+        我专注于把前沿的大模型能力，变成能跑在真实业务里的<strong class="hl-cyan">产品</strong>。
+        从 LLM、AI Agent，到 ASR 语音识别与多模态内容生成，我关心的始终是——
+        <strong class="hl-magenta">技术如何创造价值</strong>。
+      </p>
+      <p>
+        在智慧交通、工业数据分析、视觉检测等场景里，我用产品化的方法论把复杂的模型能力
+        拆解成可交付、可迭代、可衡量的方案。
+      </p>
+      <ul class="about-list">
+        <li><i class="dot"></i>大模型时代的 AI 产品方法论</li>
+        <li><i class="dot"></i>从技术原理到商业化落地</li>
+        <li><i class="dot"></i>多模态：语音 · 文本 · 图像 · 3D</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SKILLS ====== -->
+<section class="section skills" id="skills">
+  <div class="section-head" data-reveal>
+    <span class="section-index">02</span>
+    <h2 class="section-title" data-splittext>核心专长</h2>
+  </div>
+
+  <div class="skill-grid" id="skillGrid">
+    <!-- cards injected via JS for stagger + icons -->
+  </div>
+
+  <div class="skill-bars glass" data-reveal>
+    <div class="bar-row"><span>大模型 / LLM 应用</span><div class="bar"><i style="--w:95%"></i></div></div>
+    <div class="bar-row"><span>AI Agent 系统</span><div class="bar"><i style="--w:90%"></i></div></div>
+    <div class="bar-row"><span>多模态生成</span><div class="bar"><i style="--w:88%"></i></div></div>
+    <div class="bar-row"><span>ASR 语音</span><div class="bar"><i style="--w:82%"></i></div></div>
+    <div class="bar-row"><span>产品化落地</span><div class="bar"><i style="--w:93%"></i></div></div>
+  </div>
+</section>
+
+<!-- ====== WORKS ====== -->
+<section class="section works" id="works">
+  <div class="section-head" data-reveal>
+    <span class="section-index">03</span>
+    <h2 class="section-title" data-splittext>精选作品</h2>
+  </div>
+
+  <div class="works-grid" id="worksGrid"></div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section class="section contact" id="contact">
+  <div class="contact-inner glass" data-reveal>
+    <h2 class="contact-title" data-splittext>一起把 AI 变成产品</h2>
+    <p>无论是讲座、合作还是技术交流，欢迎联系。</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" data-magnet href="mailto:zhangyang@example.com">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        发送邮件
+      </a>
+      <div class="socials">
+        <a class="social" data-magnet aria-label="wechat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="10.5" r="1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/></svg></a>
+        <a class="social" data-magnet aria-label="github"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" fill="currentColor"/></svg></a>
+        <a class="social" data-magnet aria-label="link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 015.66 0l2 2a4 4 0 01-5.66 5.66l-1-1M14 10a4 4 0 00-5.66 0l-2 2a4 4 0 005.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <span>© 2026 张洋 · Zhang Yang</span>
+    <span class="foot-mark">CRAFTED WITH NEON</span>
+  </footer>
+</section>
+
+<script src="./script.js"></script>
+</body>
+</html>
